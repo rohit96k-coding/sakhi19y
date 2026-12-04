@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Sakhi ♡</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Living Symbol-Based Animated ASCII Portrait Canvas -->
+  <canvas id="portrait" aria-label="An animated portrait of Sakhi drawn with glowing ASCII symbols"></canvas>
+
+  <!-- Fireworks, Confetti & Stardust Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Top-Right Music Status Pill -->
+  <button type="button" id="music-pill" aria-label="Toggle birthday music">
+    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="music-pill-text">Tap anywhere for Birthday Music 🎵</span>
+  </button>
+
+  <!-- Aesthetic Left & Right Side Panels (keeping the full portrait 100% clear) -->
+  <aside id="portrait-badge" class="side-panel side-panel-left" hidden>
+    <svg class="hanging-vine" viewBox="0 0 60 150" fill="none" aria-hidden="true">
+      <path d="M30 0 Q18 45 32 90 T26 145" stroke="url(#vineGradL)" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <circle cx="30" cy="28" r="4" fill="#ffd166"/>
+      <circle cx="25" cy="78" r="3.5" fill="#ff7eb6"/>
+      <circle cx="28" cy="136" r="4.5" fill="#7bdff2"/>
+      <defs>
+        <linearGradient id="vineGradL" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffd166" stop-opacity="0.2"/>
+          <stop offset="55%" stop-color="#ff7eb6" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#ffd166" stop-opacity="0.15"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="top-ornament" aria-hidden="true">✦ ── 💖 ── ✦</div>
+    <h2 class="top-banner-title">Happy<br/>Birthday,<br/>Sakhi</h2>
+    <p class="top-banner-sub">✨ Woven in glowing symbols &amp; golden light ✨</p>
+    <div class="side-sparks" aria-hidden="true">✦ &nbsp; ♡ &nbsp; 🌸</div>
+  </aside>
+
+  <aside id="notes-card" class="side-panel side-panel-right" aria-label="Birthday note for Sakhi" hidden>
+    <svg class="hanging-vine" viewBox="0 0 60 150" fill="none" aria-hidden="true">
+      <path d="M30 0 Q42 45 28 90 T34 145" stroke="url(#vineGradR)" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <circle cx="30" cy="30" r="4" fill="#ff7eb6"/>
+      <circle cx="35" cy="82" r="3.5" fill="#ffd166"/>
+      <circle cx="32" cy="136" r="4.5" fill="#ff7eb6"/>
+      <defs>
+        <linearGradient id="vineGradR" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ff7eb6" stop-opacity="0.2"/>
+          <stop offset="55%" stop-color="#ffd166" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#7bdff2" stop-opacity="0.15"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="notes-ornament" aria-hidden="true">── ✿ ♡ ✿ ──</div>
+    <p class="notes-label">For My Dear Sakhi</p>
+    <p class="notes-quote" id="notes-quote"></p>
+    <p class="notes-hint">✨ Move cursor for magic<br/>Click for starlight bursts ✨</p>
+  </aside>
+
+  <!-- Automatic Birthday Celebration Stages -->
+  <main id="celebration" aria-live="polite">
+    <!-- Stage 1: Live Date & Time + Countdown Timer (shown only before 16 Dec 2026 12:00 AM) -->
+    <section id="stage-timer" class="stage-card" hidden>
+      <div class="live-clock-bar">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="live-date">Loading date...</span>
+        <span class="clock-sep">•</span>
+        <span id="live-time">--:--:--</span>
+      </div>
+
+      <p class="stage-eyebrow" id="timer-eyebrow">✨ Unlocks on 16 December 2026 at 12:00 AM ✨</p>
+      <h1 class="timer-title">Time Left for Sakhi's Birthday Surprise</h1>
+
+      <div class="countdown-grid" role="timer" aria-label="Birthday countdown timer">
+        <div class="cd-box">
+          <span class="cd-num" id="cd-days">00</span>
+          <span class="cd-label">Days</span>
+        </div>
+        <span class="cd-colon">:</span>
+        <div class="cd-box">
+          <span class="cd-num" id="cd-hours">00</span>
+          <span class="cd-label">Hours</span>
+        </div>
+        <span class="cd-colon">:</span>
+        <div class="cd-box">
+          <span class="cd-num" id="cd-mins">00</span>
+          <span class="cd-label">Minutes</span>
+        </div>
+        <span class="cd-colon">:</span>
+        <div class="cd-box cd-box-sec">
+          <span class="cd-num" id="cd-secs">06</span>
+          <span class="cd-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="timer-progress-wrap">
+        <div class="timer-progress-bar" id="timer-progress-bar"></div>
+      </div>
+      <p class="timer-sub" id="timer-target-label">Your surprise opens automatically when the countdown finishes ✨</p>
+    </section>
+
+    <!-- Stage 2: Doodle "Happy Birthday Sakhi" + Ornate Gift Box + Opening Birthday Letter -->
+    <section id="stage-doodle" class="stage-card stage-doodle-card" hidden>
+      <div class="doodle-scene" aria-label="Happy Birthday Sakhi in animated doodle style">
+        <svg class="doodle-bunting" viewBox="0 0 560 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="doodle-stroke" d="M10 10 Q140 34 280 15 Q420 2 550 18" stroke="#ffd166" stroke-width="2.8" stroke-linecap="round"/>
+          <polygon class="flag f1" points="46,16 74,21 58,45" />
+          <polygon class="flag f2" points="114,23 144,25 126,50" />
+          <polygon class="flag f3" points="186,22 216,20 200,46" />
+          <polygon class="flag f4" points="262,15 292,14 277,40" />
+          <polygon class="flag f5" points="338,11 368,11 353,38" />
+          <polygon class="flag f6" points="414,12 444,14 428,40" />
+          <polygon class="flag f7" points="486,15 514,18 499,43" />
+        </svg>
+
+        <div class="doodle-crown-wrap" aria-hidden="true">
+          <span class="doodle-star s1">✦</span>
+          <svg class="doodle-crown" viewBox="0 0 84 42" fill="none">
+            <path class="doodle-stroke" d="M10 34 L17 12 L32 23 L42 6 L52 23 L67 12 L74 34 Z" stroke="#ffd166" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="17" cy="10" r="3.5" fill="#ff7eb6"/>
+            <circle cx="42" cy="5" r="4" fill="#7bdff2"/>
+            <circle cx="67" cy="10" r="3.5" fill="#ff7eb6"/>
+          </svg>
+          <span class="doodle-star s2">✧</span>
+        </div>
+
+        <div class="doodle-heading">
+          <span class="doodle-word w1">Happy</span>
+          <span class="doodle-word w2">Birthday</span>
+          <span class="doodle-name">Sakhi!</span>
+        </div>
+      </div>
+
+      <div class="gift-stage-wrap">
+        <p class="gift-status-label" id="gift-status-label">🎁 A special birthday gift is opening for you, Sakhi... ✨</p>
+
+        <div class="ornate-gift-stage" id="ornate-gift-stage">
+          <div class="gift-light-beam" aria-hidden="true"></div>
+
+          <article class="birthday-letter" id="birthday-letter" aria-label="Birthday letter for Sakhi">
+            <div class="letter-paper">
+              <div class="letter-seal" aria-hidden="true">💖</div>
+              <div class="letter-top">🎂 ✨ Happy Birthday Sakhi! ✨ 🥳🌸</div>
+              <p class="letter-greeting" id="letter-greeting">Dearest Cute Sakhi,</p>
+              <p class="letter-message" id="letter-message"></p>
+              <p class="letter-signoff" id="letter-signoff">Always cheering for your smile ♡</p>
+            </div>
+          </article>
+
+          <div class="gift-box-3d" id="gift-box-3d" aria-hidden="true">
+            <div class="gift-sparkles-orbit">
+              <span>✦</span><span>♡</span><span>✧</span><span>✿</span><span>★</span>
+            </div>
+            <div class="gift-lid">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-loop right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="lid-ribbon"></div>
+            </div>
+            <div class="gift-base">
+              <div class="base-ribbon-v"></div>
+              <div class="base-ribbon-h"></div>
+              <span class="box-symbol-tag">✦ ♡ SAKHI ♡ ✦</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Big "Close your eyes and make a wish" + 4, 3, 2, 1 Countdown -->
+    <section id="stage-final-countdown" class="stage-card stage-countdown-card" hidden>
+      <h2 class="wish-prompt-big">Close your eyes and make a wish... ✨</h2>
+      <p class="wish-prompt-sub">Something magical is about to happen, Sakhi ♡</p>
+      <div class="big-count-wrap">
+        <div class="big-count-ring"></div>
+        <span class="big-count-num" id="big-count-num">4</span>
+      </div>
+    </section>
+
+    <!-- Stage 4: BOOM + "Wish you many many happy returns of the day my dear Sakhi" -->
+    <section id="stage-final-wish" class="stage-card stage-wish-card" hidden>
+      <div class="boom-badge" id="boom-badge">💥 BOOM! 🎆✨</div>
+      <div class="wish-sparkles" aria-hidden="true">🎂 💖 🌸 🥳 💫</div>
+      <h2 class="final-wish-text" id="final-wish-text">Wish you many many happy returns of the day, my dear Sakhi!</h2>
+      <p class="final-wish-sub">Now watch the stars and symbols weave your portrait to life ♡</p>
+    </section>
+
+    <!-- Closed Screen (shown if opened AFTER 16 December 2026) -->
+    <section id="stage-expired" class="stage-card" hidden>
+      <div class="wish-sparkles" aria-hidden="true">🌙 ✨ 💖 🌸 ✨</div>
+      <p class="stage-eyebrow">✨ 16 December 2026 Special Moment ✨</p>
+      <h1 class="timer-title">Sakhi's Birthday Surprise Window Has Ended</h1>
+      <p class="timer-sub">
+        This special birthday gift was crafted exclusively for <strong>16 December 2026</strong>.<br />
+        Wishing Sakhi endless happiness, smiles, and love every single day! 💕
+      </p>
+    </section>
+  </main>
+
+  <script src="sakhi-portrait.js"></script>
+  <script src="birthday-config.js"></script>
+  <script src="animated-ascii.js"></script>
+  <script src="birthday.js"></script>
+</body>
+</html>
